@@ -349,31 +349,27 @@ async function main() {
     console.log(`[bot] logged in as ${client.user.tag} in ${client.guilds.cache.size} server(s)`);
     // register slash commands (guild = fast sync for testing, global = everywhere)
     try { await registerCommands(); } catch (e) { console.error('[bot] command registration failed:', e.message); }
-    // adopt this server's tag (e.g. [SWOT]) if configured — server must have the
-    // Server Tag perk unlocked (3 boosts, desktop) and the bot must be a member
-    if (process.env.BOT_TAG_GUILD_ID) {
-      const gid = String(process.env.BOT_TAG_GUILD_ID).trim();
-      const tagHeaders = { Authorization: `Bot ${discordToken}`, 'Content-Type': 'application/json' };
+    // Bots CANNOT equip Discord server tags (PUT /users/@me/clan -> 403
+    // "Bots cannot use this endpoint"). Working alternative: nickname prefix.
+    // Set BOT_TAG_GUILD_ID=<server id> + BOT_TAG_PREFIX=[SWOT] to apply
+    // "[SWOT] <bot username>" as the bot's nickname in that server on startup.
+    if (process.env.BOT_TAG_GUILD_ID && process.env.BOT_TAG_PREFIX) {
       try {
-        let res = await fetch('https://discord.com/api/v10/users/@me/clan', {
-          method: 'PUT', headers: tagHeaders,
-          body: JSON.stringify({ identity_guild_id: gid, identity_enabled: true })
-        });
-        let data = await res.json().catch(() => ({}));
-        let tag = data.primary_guild && data.primary_guild.tag;
-        console.log(`[bot] server tag adopt (PUT clan): HTTP ${res.status} tag=${tag || '(none)'}${data.message ? ` discord="${data.message}" code=${data.code}` : ''}`);
-        if (!tag) {
-          // newer documented route: PATCH current user with primary_guild
-          res = await fetch('https://discord.com/api/v10/users/@me', {
-            method: 'PATCH', headers: tagHeaders,
-            body: JSON.stringify({ primary_guild: { identity_guild_id: gid, identity_enabled: true } })
-          });
-          data = await res.json().catch(() => ({}));
-          tag = data.primary_guild && data.primary_guild.tag;
-          console.log(`[bot] server tag adopt (PATCH @me): HTTP ${res.status} tag=${tag || '(none)'}${data.message ? ` discord="${data.message}" code=${data.code}` : ''}`);
+        const gid = String(process.env.BOT_TAG_GUILD_ID).trim();
+        const rawPrefix = String(process.env.BOT_TAG_PREFIX);
+        const prefix = rawPrefix.endsWith(' ') ? rawPrefix : rawPrefix + ' ';
+        const guild = client.guilds.cache.get(gid);
+        if (!guild) console.log(`[bot] nickname tag: bot is not in guild ${gid}`);
+        else {
+          const me = guild.members.me || await guild.members.fetch(client.user.id).catch(() => null);
+          if (!me) console.log('[bot] nickname tag: could not fetch own member record');
+          else {
+            const desired = (prefix + me.user.username).slice(0, 32);
+            if (me.nickname === desired) console.log(`[bot] nickname tag already applied: ${desired}`);
+            else { await me.setNickname(desired); console.log(`[bot] nickname tag applied: ${desired}`); }
+          }
         }
-        if (!tag) console.log('[bot] server tag still none — paste BOTH lines above; usual causes: tag perk not actually enabled (needs 3 boosts), wrong server ID, or Discord does not allow bots to wear tags');
-      } catch (e) { console.error('[bot] server tag adopt failed:', e.message); }
+      } catch (e) { console.error('[bot] nickname tag failed (bot needs Manage Nicknames):', e.message); }
     }
     const activities = [`/ai ask anything`, `🎬 Swotistic Animations`, `frame by frame ✏️`, `making ideas with /idea`];
     let aiIdx = 0;
