@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swotistic Animations — Discord Bot &amp; AI Assistant</title>
+<meta name="description" content="The official Swotistic Animations Discord bot: AI chat, animation ideas, storyboards, scripts, moderation, tickets, giveaways, polls, XP and YouTube alerts.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="brand" href="#"><span class="logo">🎬</span> Swotistic <em>Animations</em></a>
+  <nav>
+    <a href="#features">Features</a><a href="#ai">AI</a><a href="#commands">Commands</a><a href="#setup">Setup</a><a href="#faq">FAQ</a><a href="/admin">🎛️ Admin Panel</a>
+    <a class="btn small" id="inviteTop" href="/invite" target="_blank" rel="noopener">Add to Discord</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-badge">🎬 Official studio bot — now with AI</div>
+  <h1>Animate.<br><span class="grad">Create. Upload. Repeat.</span></h1>
+  <p class="lead">One Discord bot that runs the whole Swotistic Animations community: an AI assistant that chats, codes, writes scripts &amp; storyboards, generates images and searches the web — plus moderation, tickets, giveaways, polls, XP levels, daily drawing prompts, showcase voting and automatic YouTube / RSS alerts.</p>
+  <div class="cta">
+    <a class="btn big" id="inviteHero" href="/invite" target="_blank" rel="noopener">➕ Add the bot to your server</a>
+    <a class="btn ghost big" href="#commands">Explore commands ↓</a>
+  </div>
+  <div class="stats" id="stats">
+    <div><strong data-k="servers">…</strong><span>Servers</span></div>
+    <div><strong data-k="users">…</strong><span>Members reached</span></div>
+    <div><strong data-k="commands">…</strong><span>Slash commands</span></div>
+    <div><strong data-k="commandsUsed">…</strong><span>Commands run</span></div>
+    <div><strong data-k="uptime">…</strong><span>Uptime</span></div>
+  </div>
+  <p class="hint" id="aiStatus">Checking AI status…</p>
+</section>
+
+<section id="features" class="wrap">
+  <h2>Everything a studio server needs</h2>
+  <p class="sub">Set everything up from Discord with <code>/setup</code> — no code, no database, no extra hosting.</p>
+  <div class="grid">
+    <article><h3>🤖 AI assistant</h3><p><code>/ai ask</code>, <code>/ai agent</code> (weather, web search, reminders, dice, server stats), code, writing, summaries, translation, image generation &amp; image analysis. Mention the bot or DM it to chat. Works with OpenAI, Groq, Gemini, OpenRouter or DeepSeek — or fully offline with the built-in brain.</p></article>
+    <article><h3>🎬 Animation studio tools</h3><p><code>/idea</code>, <code>/storyboard</code>, <code>/script</code>, <code>/drawprompt</code> + automatic daily prompts, <code>/thumbnailidea</code>, <code>/caption</code>, <code>/resources</code>, <code>/schedule</code>.</p></article>
+    <article><h3>🌟 Showcase &amp; contests</h3><p><code>/showcase submit</code> posts work to your showcase channel with ⭐ voting and a <code>/showcase leaderboard</code>. Daily prompts keep the community sketching.</p></article>
+    <article><h3>🛡️ Moderation &amp; automod</h3><p>Ban, kick, timeout, warn (with auto-timeout), clear, lock, slowmode, mod-log — plus automod for links, invites, spam, caps and your own banned-word list.</p></article>
+    <article><h3>🎫 Tickets</h3><p>Button-based support tickets with private channels, a support role, close + reason, and a ticket list.</p></article>
+    <article><h3>🎉 Giveaways &amp; polls</h3><p>Timed giveaways with 🎉 reactions and automatic winner drawing + reroll; button polls with live tallies.</p></article>
+    <article><h3>⭐ XP levels</h3><p>Chat to earn XP, rank cards and a leaderboard that rewards your most active community members.</p></article>
+    <article><h3>▶️ YouTube &amp; RSS alerts</h3><p>New Swotistic Animations videos announced automatically, plus any RSS/Atom feed you add with <code>/feed add</code>.</p></article>
+    <article><h3>⏰ Reminders, welcome &amp; roles</h3><p><code>/remind</code>, welcome/goodbye messages, auto-role on join, and reaction roles — all configured per-server.</p></article>
+    <article><h3>🎉 Fun &amp; utility</h3><p>Trivia, rock-paper-scissors, 8-ball, dice, memes, weather, dictionary, timestamps, snowflake decoder, avatar &amp; server info.</p></article>
+  </div>
+</section>
+
+<section id="ai" class="wrap">
+  <h2>An AI that can (almost) do anything</h2>
+  <div class="ai-grid">
+    <div class="card">
+      <h3>💬 Chat &amp; remember</h3><p><code>/ai ask</code> keeps conversation memory per channel. Just <b>@mention the bot</b> or <b>DM it</b> — no command needed.</p>
+      <pre>/ai ask explain squash &amp; stretch like I'm 10
+/ai ask write a hook for a short about a robot chef</pre>
+    </div>
+    <div class="card">
+      <h3>🧑‍💻 Code, write, translate</h3><p><code>/ai code</code>, <code>/ai write</code>, <code>/ai summarise</code>, <code>/translate</code> — scripts, captions, homework help, debugging.</p>
+      <pre>/ai code make a countdown in JavaScript
+/ai write a funny comment reply, style: playful</pre>
+    </div>
+    <div class="card">
+      <h3>🎨 Draw &amp; look</h3><p><code>/ai image</code> generates frames &amp; key art; <code>/ai describe</code> analyses any image you attach (great for rough-sketch feedback).</p>
+      <pre>/ai image a tiny knight on a shopping trolley, sunset
+/ai describe [attach sketch] fix the perspective?</pre>
+    </div>
+    <div class="card">
+      <h3>🛠️ Agent tools</h3><p><code>/ai agent</code> doesn't just talk — it <b>acts</b>: live weather, web search, reminders, dice, server stats and idea generation.</p>
+      <pre>/ai agent weather in London this weekend?
+/ai agent remind me in 20 minutes to check renders</pre>
+    </div>
+  </div>
+  <p class="sub">Bring your own key — OpenAI, Groq, Gemini, OpenRouter, DeepSeek all work through one setting (<code>AI_API_KEY</code> + <code>AI_BASE_URL</code> + <code>AI_MODEL</code>). No key? The bot still runs with its built-in offline generators. AI actions are limited to safe tools — it can't ban or delete on its own. Moderation stays with your humans. 🛡️</p>
+</section>
+
+<section id="commands" class="wrap">
+  <h2>All commands <span class="count" id="cmdCount"></span></h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="🔎 Search commands… (try “poll”, “weather”, “idea”)">
+    <div id="cats" class="chips"></div>
+  </div>
+  <div id="cmdList" class="cmd-grid"><p class="sub">Loading commands from the bot… (if this stays blank, open this page through the bot's website server)</p></div>
+</section>
+
+<section id="setup" class="wrap">
+  <h2>Deploy on bot-hosting.net in ~5 minutes</h2>
+  <ol class="steps">
+    <li><b>Create the bot</b> at the Discord Developer Portal → New Application → Bot → <i>Reset Token</i>. Enable <b>Server Members</b> + <b>Message Content</b> intents. Copy the token.</li>
+    <li><b>Zip this project</b> (files at the zip root — <code>index.js</code>, <code>package.json</code>, <code>src/</code>, <code>public/</code>). <i>Don't include <code>node_modules</code>.</i></li>
+    <li><b>bot-hosting.net → New deployment</b> → Type: <i>Application</i>, Source: <i>Archive</i>, Runtime: <b>Node.js 24</b>, Entry file: <code>index.js</code>.</li>
+    <li><b>Environment tab → Add variables</b> (mark tokens <i>Secret</i>): <code>DISCORD_TOKEN</code> · <code>CLIENT_ID</code> · optionally <code>GUILD_ID</code> (fast test sync) and the AI block: <code>AI_API_KEY</code>, <code>AI_BASE_URL</code>, <code>AI_MODEL</code>, <code>AI_IMAGE_MODEL</code>.</li>
+    <li><b>Start.</b> The panel runs <code>npm install</code> then <code>node index.js</code>. Invite the bot with the button above, then run <code>/setup</code> commands in your server.</li>
+    <li><b>Website:</b> this page is served by the same process — open your deployment's web/port URL (the panel's <code>PORT</code> is picked up automatically; set <code>WEB_ENABLED=false</code> to run bot-only).</li>
+  </ol>
+  <p class="sub">Full step-by-step with screenshots-in-words, AI provider table and troubleshooting: see <code>DEPLOY.md</code> in the project.</p>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Do I need an AI key?</summary><p>No. Without one, the bot runs on its built-in offline brain: ideas, storyboards, script starters, extractive summaries, weather, polls, tickets, moderation and everything else still work. Add a key later for full chat/coding/writing/images.</p></details>
+  <details><summary>Which AI providers work?</summary><p>Any OpenAI-compatible one: OpenAI, Groq (fast/cheap), Google Gemini (OpenAI-compatible endpoint), OpenRouter, DeepSeek, Together… Set <code>AI_BASE_URL</code> + <code>AI_MODEL</code> accordingly — examples are in <code>.env.example</code>.</p></details>
+  <details><summary>Can the AI moderate or post videos by itself?</summary><p>Deliberately no. Its tools are safe and read-friendly (weather, search, reminders, dice, stats, ideas). Bans/deletes/uploads always need a human with the right Discord permission. YouTube alerts are automatic via the official RSS feed when you set them up.</p></details>
+  <details><summary>Where is data stored?</summary><p>In <code>data/db.json</code> inside the deployment (configured channels, warnings, XP, tickets, giveaways, feeds). It persists across restarts on bot-hosting — still keep a backup copy of the folder.</p></details>
+  <details><summary>Music commands?</summary><p>Intentionally left out: streaming audio (Lavalink) needs ~512MB+ and a separate Java process, which doesn't fit bot-hosting free tiers. Everything else — including the full AI — fits comfortably.</p></details>
+</section>
+
+<footer>
+  <p>🎬 <b>Swotistic Animations</b> — made frame by frame. <a href="/invite" target="_blank" rel="noopener">Add the bot</a> · <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></p>
+  <p class="tiny">Not affiliated with Discord Inc. or YouTube/Google. Commands &amp; stats on this page are served live by the bot itself.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

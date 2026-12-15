@@ -1,0 +1,112 @@
+SWOTISTIC ANIMATIONS BOT — VARIABLES TO ADD ON BOT-HOSTING.NET
+================================================================
+Where: bot-hosting.net -> your Deployment -> Environment -> Add variable
+       (add ONE variable at a time; tick "Secret" where marked)
+
+DO NOT put these values in the code or upload a .env file.
+DO NOT share your token/key with anyone.
+
+
+REQUIRED
+--------
+1. DISCORD_TOKEN            [Secret]
+   Your Discord bot token.
+   Get it: Discord Developer Portal -> your application -> Bot -> Reset Token -> copy.
+
+
+RECOMMENDED
+-----------
+2. CLIENT_ID
+   Your Discord Application ID.
+   Get it: Developer Portal -> General Information -> Application ID.
+   (Used by the website "Add to Discord" invite button.)
+
+
+OPTIONAL — AI (pick ONE provider, or skip all three)
+-----------------------------------------------------
+Without these the bot still runs in offline mode (built-in idea/storyboard/
+script generators), but full AI chat needs a key. Pick one block:
+
+OpenAI:
+   AI_API_KEY   [Secret]  = your OpenAI key (sk-...)
+   AI_BASE_URL             = https://api.openai.com/v1
+   AI_MODEL                = gpt-4o-mini
+   AI_IMAGE_MODEL          = dall-e-3        (only for the /ai image command)
+
+Groq (fast, has a free tier — console.groq.com):
+   AI_API_KEY   [Secret]  = your Groq key (gsk_...)
+   AI_BASE_URL             = https://api.groq.com/openai/v1
+   AI_MODEL                = openai/gpt-oss-120b
+
+Google Gemini:
+   AI_API_KEY   [Secret]  = your Gemini key (AIza...)
+   AI_BASE_URL             = https://generativelanguage.googleapis.com/v1beta/openai/
+   AI_MODEL                = gemini-2.0-flash
+
+OpenRouter:
+   AI_API_KEY   [Secret]  = your OpenRouter key (sk-or-...)
+   AI_BASE_URL             = https://openrouter.ai/api/v1
+   AI_MODEL                = meta-llama/llama-3.3-70b-instruct
+
+DeepSeek:
+   AI_API_KEY   [Secret]  = your DeepSeek key (sk-...)
+   AI_BASE_URL             = https://api.deepseek.com
+   AI_MODEL                = deepseek-chat
+
+
+BROWSER CONTROL PANEL  ( /admin  on your site link )
+-----------------------------------------------------
+Set these two, restart, then open  <your site link>/admin  and sign in.
+From the panel you can change every server setting and run actions
+(announcements, drawing prompts, YouTube/feed checks, command reload, restart).
+
+5. ADMIN_USERNAMES
+   Comma-separated Discord usernames allowed into the panel. Ready to copy:
+   ADMIN_USERNAMES=ltlcs,p0ui
+   (case-insensitive — type ltlcs or p0ui at login)
+
+6. ADMIN_PASSWORD            [Secret]
+   Panel password you choose. Required — without it nobody can sign in.
+   Optional extra: SESSION_SECRET (signing key for sessions).
+
+
+OPTIONAL — TESTING / WEBSITE
+----------------------------
+3. GUILD_ID
+   Your test server's ID (Discord Settings -> Advanced -> Developer Mode ON,
+   then right-click your server -> Copy Server ID).
+   Effect: slash commands appear INSTANTLY in that one server while testing.
+   Remove this variable later for global commands (can take ~1 hour to appear).
+
+4. WEB_ENABLED
+   true   = website runs with the bot (default, recommended)
+   false  = bot only, no website
+
+
+MINIMUM SETUP = just DISCORD_TOKEN.
+Recommended setup = DISCORD_TOKEN + CLIENT_ID + one AI block above.
+
+
+DEPLOYMENT SETTINGS (Startup tab)
+---------------------------------
+Runtime:    Node.js 24
+Entry file: index.js
+Upload:     SwotisticBot.zip (files are already at the zip root — do not
+            upload node_modules or a .env file)
+
+NOTE: Do NOT add SERVER_PORT yourself — bot-hosting sets it automatically
+(the primary port your website listens on). Never hard-code port 3000 on hosting.
+
+After adding variables, click Restart/Start. Console should show:
+  [bot] logged in as ...
+  [bot] AI: ON ...        (or "OFFLINE brain" if you skipped the AI block)
+  [web] Swotistic Animations website on port <SERVER_PORT>
+
+SEEING YOUR WEBSITE LINK ON BOT-HOSTING
+---------------------------------------
+1. Open your deployment -> Domains tab (under More / Settings).
+2. Click "Activate domains" — nothing is public until you do this.
+3. Copy the Canonical URL (looks like https://abc123xyz0.apps.bot-hosting.cloud)
+   or click Open. Optionally set a pretty alias, e.g. swotistic-animations,
+   giving you https://swotistic-animations.apps.bot-hosting.cloud
+That URL IS your bot's website link — no localhost, no port number in it.

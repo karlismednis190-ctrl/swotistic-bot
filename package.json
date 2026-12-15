@@ -1,0 +1,18 @@
+{
+  "name": "swotistic-animations-bot",
+  "version": "1.0.0",
+  "description": "Swotistic Animations Discord bot with AI, moderation, tickets, giveaways, polls, XP, animation tools, YouTube/RSS alerts — plus a built-in website. Built for bot-hosting.net (Node.js).",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/smoke.test.js",
+    "check": "node --check index.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1"
+  }
+}

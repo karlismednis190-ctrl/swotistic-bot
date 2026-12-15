@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/
+*.zip
+.DS_Store
+
+# generated media (local only, not deployed)
+assets/*.gif
+assets/*.mp4
+assets/*.png
+assets/*.glb
