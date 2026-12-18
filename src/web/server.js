@@ -65,7 +65,7 @@ function startWebsite(ctx) {
       }
 
       // static
-      let filePath = p === '/' ? '/index.html' : p;
+      let filePath = p === '/' ? '/index.html' : p === '/privacy' ? '/privacy.html' : p;
       const abs = path.normalize(path.join(publicDir, filePath));
       if (!abs.startsWith(path.normalize(publicDir))) { res.writeHead(403); return res.end('Forbidden'); }
       fs.readFile(abs, (err, data) => {
